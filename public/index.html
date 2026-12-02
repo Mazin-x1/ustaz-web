@@ -40,14 +40,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .sbb:hover,.sbb:active{background:#ffffff0f}
 #scrim{display:none}
 #main{flex:1;display:flex;flex-direction:column;min-width:0;height:100%;background:var(--bg)}
-header{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--sat)) 12px 8px;position:relative;z-index:2}
+header{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--sat)) 12px 8px;position:relative;z-index:2;border-bottom:1px solid #2c2c2c;background:var(--bg)}
 #bMenu{display:none}
 .ttl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .ttl b{font-family:var(--bf);font-weight:700;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bookchip{align-self:flex-start;display:inline-flex;max-width:100%;font-size:12.5px;color:var(--mute);padding:0;text-align:start}
 .bookchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bookchip:hover{color:var(--text)}
-#chat{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px max(16px,calc((100% - 760px)/2)) 16px;display:flex;flex-direction:column;gap:22px;scroll-behavior:smooth}
+#chat{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px max(16px,calc((100% - 760px)/2)) 16px;display:flex;flex-direction:column;gap:22px;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(transparent 0,#000 14px);mask-image:linear-gradient(transparent 0,#000 14px)}
 .msg{animation:fade .25s ease;line-height:1.8;font-size:16px;overflow-wrap:anywhere}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .msg.me{align-self:flex-end;max-width:85%;padding:10px 16px;border-radius:20px;background:var(--card2)}
@@ -93,7 +93,7 @@ footer{padding:8px max(16px,calc((100% - 760px)/2)) calc(12px + var(--sab))}
 .bar{display:flex;gap:6px;align-items:flex-end;background:var(--card2);border:1px solid transparent;border-radius:26px;padding:6px;transition:border-color .2s}
 .bar:focus-within{border-color:#555}
 textarea{flex:1;width:100%;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;resize:none;max-height:140px;padding:9px 8px;line-height:1.5}
-textarea::placeholder{color:var(--mute)}
+textarea::placeholder{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .send{width:38px;height:38px;border-radius:50%;background:#555;color:#212121;display:grid;place-items:center;font-size:16px;flex:none;margin:3px;transition:background .2s,transform .1s;opacity:.55}
 .send.ready{background:#fff;opacity:1}
 [dir=rtl] .send{transform:scaleX(-1)}
@@ -101,6 +101,22 @@ textarea::placeholder{color:var(--mute)}
 .send:active{transform:scale(.92)}[dir=rtl] .send:active{transform:scaleX(-1) scale(.92)}
 .att{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none;margin:3px;color:var(--text);transition:background .15s}
 .att:hover,.att:active{background:#ffffff14}
+.auth{position:fixed;inset:0;z-index:90;background:var(--bg,#212121);display:none;align-items:center;justify-content:center;padding:max(20px,var(--sat)) max(20px,var(--sar)) max(20px,var(--sab,0px)) max(20px,var(--sal));overflow-y:auto}
+.auth.on{display:flex;animation:fade .25s ease}
+.auth-card{width:100%;max-width:380px;margin:auto;text-align:center}
+.auth-card .orb{margin:0 auto 14px}
+.auth-card h1{font-family:var(--bf);font-size:26px;margin:0 0 6px}
+.auth-card p.sub{color:var(--mute);font-size:14.5px;line-height:1.6;margin:0 0 22px}
+.auth-card form{text-align:start}.auth-card label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+.auth-card .hint{font-size:12px;color:var(--mute);margin-top:5px}
+.auth-card .err{min-height:20px;color:#ff7b72;font-size:13.5px;margin:12px 0 4px;line-height:1.5}
+.auth-card .cta[disabled]{opacity:.6}
+.auth-sw{margin-top:16px;font-size:14px;color:var(--mute)}.auth-sw button{color:var(--acc);font-weight:700;padding:4px 6px}
+.auth-guest{margin-top:6px;font-size:14px;color:var(--mute);text-decoration:underline;padding:8px}
+.accbox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:6px;font-size:14px;line-height:1.6}
+.accbox b{display:block;word-break:break-all;font-size:15px}
+.accbox small{color:var(--mute)}
+.btn2.out{width:100%;margin-top:10px}
 .sheet-bg{position:fixed;inset:0;background:#00000099;display:flex;align-items:flex-end;justify-content:center;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;padding-inline:var(--sal) var(--sar)}
 .sheet-bg.on{opacity:1;pointer-events:auto}
 .sheet{background:#2a2a2a;border:1px solid var(--line);border-bottom:0;width:100%;max-width:560px;max-height:calc(100dvh - 32px - var(--sat));overflow-y:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + var(--sab));transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
@@ -125,7 +141,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
 input.f,select.f{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;outline:0}
 input.f:focus,select.f:focus{border-color:#6a6a6a}
 .empty{color:var(--mute);text-align:center;padding:24px}
-.btns{display:flex;gap:8px;margin-top:16px}.btns .cta{padding:12px}
+.btns{display:flex;gap:8px;margin-top:16px}.btns .cta{padding:12px;width:auto;flex:1.4}.btns .btn2{flex:1;min-width:0}
 .btn2{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);font-weight:600}
 #up{position:fixed;inset:0;background:#000000b3;display:none;place-items:center;z-index:90;padding:24px}
 #up.on{display:grid}
@@ -155,6 +171,8 @@ input.f:focus,select.f:focus{border-color:#6a6a6a}
   .sheet-bg.on .sheet{transform:none}
 }
 @media (max-width:359px){.brand{font-size:19px}.msg{font-size:15px}.ib{width:36px;height:36px}.av{display:none}.msg.bot{gap:0}header{gap:4px}}
+@media (max-width:359px){.feats{grid-template-columns:repeat(3,1fr);gap:6px}.feat{padding:10px 4px;font-size:12px}.hero h1{font-size:25px}.starters{grid-template-columns:1fr 1fr}.st{padding:11px}}
+@media (max-height:700px){.feats{display:none}.orb{width:44px;height:44px;font-size:22px;margin-bottom:10px}}
 @media (max-height:520px){.orb{display:none}.hero p{display:none}.hero{margin:0 auto}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.w{opacity:1}}
 </style>
@@ -169,6 +187,7 @@ input.f:focus,select.f:focus{border-color:#6a6a6a}
     <div class="sb-bottom">
       <button class="sbb" id="bLib"><i>📚</i><span id="libT">كتبي</span></button>
       <button class="sbb" id="bProg"><i>📊</i><span id="progT">مستواي</span></button>
+      <button class="sbb" id="bAcc"><i>👤</i><span id="accT"></span></button>
       <button class="sbb" id="bSet"><i>⚙️</i><span id="setT">إعدادات</span></button>
     </div>
   </aside>
@@ -194,6 +213,18 @@ input.f:focus,select.f:focus{border-color:#6a6a6a}
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
 <div id="up"><div class="upc"><div style="font-size:42px">📖</div><b id="upT"></b><div class="track"><i id="upBar" style="width:0%"></i></div><span id="upS" style="color:var(--mute);font-size:13px"></span></div></div>
 
+<div class="auth" id="auth"><div class="auth-card">
+  <div class="orb">🎓</div><h1 id="auH"></h1><p class="sub" id="auS"></p>
+  <form id="auF" novalidate>
+    <label id="auEL" for="auE"></label><input class="f" id="auE" type="email" autocomplete="email" inputmode="email" dir="ltr" autocapitalize="off" spellcheck="false">
+    <label id="auPL" for="auP"></label><input class="f" id="auP" type="password" dir="ltr" minlength="8">
+    <div class="hint" id="auHint"></div>
+    <div class="err" id="auErr" role="alert"></div>
+    <button class="cta" id="auGo" type="submit"></button>
+  </form>
+  <div class="auth-sw"><span id="auQ"></span><button id="auSw" type="button"></button></div>
+  <button class="auth-guest" id="auG" type="button"></button><div><button class="auth-guest" id="auL" type="button" style="text-decoration:none"></button></div>
+</div></div>
 <script>
 const $ = s => document.querySelector(s);
 const OWNER = (() => { let o = localStorage.getItem('ustaz_owner'); if (!/^[a-f0-9]{24}$/.test(o || '')) { o = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('ustaz_owner', o); } return o; })();
@@ -206,14 +237,14 @@ const L = {
     readyT: t => `جاهز نذاكر «${t}»`, readyP: 'ابدأ بأي واحدة من دول، أو اكتبلي اللي في دماغك.', starters: [['study', '📖', 'كمل المذاكرة', 'اشرحلي أول قسم'], ['quiz', '❓', 'اختبرني', 'اسألني سؤال'], ['feynman', '🧠', 'اشرحها بكلامك', 'هشرحلك وانت صحح'], ['summary', '📝', 'ملخص', 'لخصلي اللي ذاكرناه']],
     chips: [['study', '📖 كمل المذاكرة'], ['quiz', '❓ اختبرني'], ['feynman', '🧠 اشرحها بكلامك'], ['summary', '📝 ملخص']], hint2: '💡 تلميح', err: 'حصلت مشكلة في الاتصال. جرب تاني.', nokey: 'مفتاح الذكاء الاصطناعي مش متظبط.',
     libT: 'كتبي', noBooks: 'مفيش كتب لسه.', pg: 'صفحة', addBook: '＋ ارفع كتاب جديد', progT: 'مستوى فهمك', noProg: 'لسه مفيش تقييم. اطلب مني أختبرك وهتظهر هنا.', close: 'إغلاق',
-    setT: 'إعدادات', langL: 'لغة الرد', level: 'مستواك (اختياري)', levelP: 'مثلاً: مبتدئ / سنة تالتة هندسة', goal: 'هدفك (اختياري)', goalP: 'مثلاً: أنجح في الامتحان', notes: 'ملاحظات عنك (اختياري)', notesP: 'مثلاً: بفهم بالأمثلة أكتر', save: 'حفظ', saved: 'اتحفظ ✅',
+    setT: 'إعدادات', acc: 'الحساب', signIn: 'تسجيل الدخول', signUp: 'إنشاء حساب', signOut: 'تسجيل الخروج', email: 'الإيميل', pass: 'كلمة السر', passHint: '8 حروف على الأقل', haveAcc: 'عندك حساب؟', noAcc: 'معندكش حساب؟', guest: 'كمّل كضيف', authSub: 'سجّل عشان كتبك ومحادثاتك تتحفظ على حسابك من أي جهاز.', guestAcc: 'أنت داخل كضيف', guestNote: 'سجّل دخول عشان تحفظ كتبك ومحادثاتك على حسابك.', signedAs: 'داخل بحساب', wait: 'ثانية...', eInvalid: 'الإيميل أو كلمة السر غلط.', eExists: 'الإيميل ده مسجّل قبل كده. جرّب تسجّل دخول.', eWeak: 'كلمة السر لازم تكون 8 حروف على الأقل.', eEmail: 'اكتب إيميل صحيح.', eFail: 'حصلت مشكلة. جرّب تاني.', moved: 'نقلنا كتبك ومحادثاتك لحسابك ✅', outOk: 'تم تسجيل الخروج', langL: 'لغة الرد', level: 'مستواك (اختياري)', levelP: 'مثلاً: مبتدئ / سنة تالتة هندسة', goal: 'هدفك (اختياري)', goalP: 'مثلاً: أنجح في الامتحان', notes: 'ملاحظات عنك (اختياري)', notesP: 'مثلاً: بفهم بالأمثلة أكتر', save: 'حفظ', saved: 'اتحفظ ✅',
     reading: 'بقرأ الكتاب...', saving: 'بحفظ الكتاب...', scanned: 'الملف ده شكله صور مسكنة ومفيهوش نص. محتاج نسخة فيها نص يتحدد.', needBook: 'اختار كتاب الأول 📚', rename: 'تغيير الاسم', del: 'مسح المحادثة', delQ: 'تمسح المحادثة دي؟', delBook: 'تمسح الكتاب ده؟', cancel: 'إلغاء', ok: 'تأكيد', untitled: 'محادثة جديدة', renameT: 'اسم المحادثة', openBook: 'كتب', switchBook: 'غيّر الكتاب' },
   en: { brand: 'Ustaz', newChat: 'New chat', hist: 'Chats', lib: 'Books', prog: 'Progress', set: 'Settings', type: 'Type a message...', typeBook: 'Ask me anything about the book...', noHist: 'No chats yet', noBook: 'No book', pickBook: 'Choose a book',
     welcomeT: "Hi! I'm Ustaz", welcomeP: 'Upload any book (PDF or TXT) and I will study it with you: explain, quiz, and check that you really understand. Just talk to me like a friend.', feats: [['💡', 'Explains'], ['🎯', 'Quizzes'], ['📈', 'Tracks you']], up: 'Upload a book', hint: 'The file is read on your device, so there is practically no size limit.', fromLib: 'Or pick from your books',
     readyT: t => `Ready to study "${t}"`, readyP: 'Start with one of these, or just type what is on your mind.', starters: [['study', '📖', 'Continue studying', 'Explain the next section'], ['quiz', '❓', 'Quiz me', 'Ask me a question'], ['feynman', '🧠', 'Teach it back', 'I explain, you correct'], ['summary', '📝', 'Summary', 'Sum up what we covered']],
     chips: [['study', '📖 Continue studying'], ['quiz', '❓ Quiz me'], ['feynman', '🧠 Teach it back'], ['summary', '📝 Summary']], hint2: '💡 Hint', err: 'Connection problem. Try again.', nokey: 'AI key is not configured.',
     libT: 'My books', noBooks: 'No books yet.', pg: 'pages', addBook: '＋ Upload a new book', progT: 'Your understanding', noProg: 'No scores yet. Ask me to quiz you and they will show here.', close: 'Close',
-    setT: 'Settings', langL: 'Reply language', level: 'Your level (optional)', levelP: 'e.g. beginner / 3rd year engineering', goal: 'Your goal (optional)', goalP: 'e.g. pass the exam', notes: 'Notes about you (optional)', notesP: 'e.g. I learn best with examples', save: 'Save', saved: 'Saved ✅',
+    setT: 'Settings', acc: 'Account', signIn: 'Sign in', signUp: 'Create account', signOut: 'Sign out', email: 'Email', pass: 'Password', passHint: 'At least 8 characters', haveAcc: 'Already have an account?', noAcc: 'New here?', guest: 'Continue as guest', authSub: 'Sign in so your books and chats are saved to your account on any device.', guestAcc: 'You are using a guest session', guestNote: 'Sign in to keep your books and chats on your account.', signedAs: 'Signed in as', wait: 'One moment...', eInvalid: 'Wrong email or password.', eExists: 'That email is already registered. Try signing in.', eWeak: 'Password must be at least 8 characters.', eEmail: 'Enter a valid email address.', eFail: 'Something went wrong. Try again.', moved: 'Moved your books and chats to your account ✅', outOk: 'Signed out', langL: 'Reply language', level: 'Your level (optional)', levelP: 'e.g. beginner / 3rd year engineering', goal: 'Your goal (optional)', goalP: 'e.g. pass the exam', notes: 'Notes about you (optional)', notesP: 'e.g. I learn best with examples', save: 'Save', saved: 'Saved ✅',
     reading: 'Reading the book...', saving: 'Saving the book...', scanned: 'This PDF looks scanned (no text layer). I need a version with selectable text.', needBook: 'Choose a book first 📚', rename: 'Rename', del: 'Delete chat', delQ: 'Delete this chat?', delBook: 'Delete this book?', cancel: 'Cancel', ok: 'Confirm', untitled: 'New chat', renameT: 'Chat name', openBook: 'Books', switchBook: 'Change book' }
 };
 const lang = () => S.user.lang === 'en' ? 'en' : 'ar';
@@ -234,7 +265,26 @@ function md(s) {
 const chat = $('#chat');
 const scroll = () => requestAnimationFrame(() => chat.scrollTop = chat.scrollHeight);
 function toast(m) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = m; document.body.appendChild(e); setTimeout(() => e.remove(), 2800); }
+let SESS = null; try { SESS = JSON.parse(localStorage.getItem('ustaz_sess') || 'null'); } catch {}
+const saveSess = s => { SESS = s; if (s) localStorage.setItem('ustaz_sess', JSON.stringify(s)); else localStorage.removeItem('ustaz_sess'); };
+async function rawPost(path, body, hdr, ms) {
+  const c = new AbortController(); const tm = setTimeout(() => c.abort(), ms || 65000);
+  try { const r = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(hdr || {}) }, body: JSON.stringify(body), signal: c.signal }); const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || 'http ' + r.status), { j, status: r.status }); return j; }
+  finally { clearTimeout(tm); }
+}
+let refreshing = null;
+async function freshToken() {
+  if (!SESS) return '';
+  if (SESS.expires_at - 60 > Date.now() / 1000) return SESS.access_token;
+  refreshing = refreshing || rawPost('auth', { action: 'refresh', refresh_token: SESS.refresh_token }).then(s => { saveSess(s); return s.access_token; }).catch(() => { saveSess(null); return ''; }).finally(() => { refreshing = null; });
+  return refreshing;
+}
 async function api(path, body, ms = 65000) {
+  const tk = await freshToken();
+  try { return await rawPost(path, { owner: OWNER, ...body }, tk ? { Authorization: 'Bearer ' + tk } : {}, ms); }
+  catch (e) { if (e.status === 401 && tk) { saveSess(null); location.reload(); } throw e; }
+}
+async function api_old(path, body, ms = 65000) {
   const c = new AbortController(); const tm = setTimeout(() => c.abort(), ms);
   try { const r = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ owner: OWNER, ...body }), signal: c.signal }); const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || 'http ' + r.status), { j }); return j; }
   finally { clearTimeout(tm); }
@@ -271,7 +321,7 @@ const head = (title) => `<h2><span>${title}</span><button class="mini" data-clos
 // ---------- sidebar ----------
 function renderSide() {
   const x = t();
-  $('#newT').textContent = x.newChat; $('#histT').textContent = x.hist; $('#libT').textContent = x.lib; $('#progT').textContent = x.prog; $('#setT').textContent = x.set;
+  $('#newT').textContent = x.newChat; $('#histT').textContent = x.hist; $('#libT').textContent = x.lib; $('#progT').textContent = x.prog; $('#setT').textContent = x.set; $('#accT').textContent = SESS ? SESS.email : x.signIn;
   document.querySelector('.brand').textContent = x.brand;
   const el = $('#chatList'); el.innerHTML = '';
   if (!S.chats.length) { el.innerHTML = `<div class="empty" style="font-size:13px">${x.noHist}</div>`; return; }
@@ -301,7 +351,7 @@ function renameDlg(c) {
 }
 function confirmDlg(q, fn) {
   const x = t();
-  openSheet(`${head('')}<p style="line-height:1.7;margin:0 0 6px" id="cq"></p><div class="btns"><button class="btn2" data-close>${x.cancel}</button><button class="cta" id="cOk" style="background:linear-gradient(135deg,#e11d48,#f472b6)">${x.ok}</button></div>`);
+  openSheet(`${head('')}<p style="line-height:1.7;margin:0 0 6px" id="cq"></p><div class="btns"><button class="btn2" data-close>${x.cancel}</button><button class="cta" id="cOk" style="background:#c0392b">${x.ok}</button></div>`);
   $('#cq').textContent = q; $('#cOk').onclick = fn;
 }
 
@@ -331,7 +381,7 @@ function render() {
     const st = h.querySelector('.starters');
     x.starters.forEach((s, i) => { const e = document.createElement('button'); e.className = 'st'; e.style.setProperty('--i', i + 3); e.innerHTML = `<i>${s[1]}</i><b>${s[2]}</b><div style="color:var(--mute);font-size:12.5px">${s[3]}</div>`; e.onclick = () => send('', s[0], s[1] + ' ' + s[2]); st.appendChild(e); });
   } else C.log.forEach(m => add(m.role === 'user' ? 'user' : 'bot', m.content));
-  chips(); scroll();
+  chips(); if (C.log.length && b) scroll(); else chat.scrollTop = 0;
 }
 function chips() {
   const c = $('#chips'); c.innerHTML = '';
@@ -410,7 +460,10 @@ $('#bProg').onclick = () => {
 };
 $('#bSet').onclick = () => {
   const x = t(), p = S.user.profile || {}; openDrawer(false);
-  openSheet(`${head('⚙️ ' + x.setT)}<label>${x.langL}</label><select class="f" id="setLang"><option value="ar">العربية</option><option value="en">English</option></select><label>${x.level}</label><input class="f" id="setLevel" placeholder="${x.levelP}"><label>${x.goal}</label><input class="f" id="setGoal" placeholder="${x.goalP}"><label>${x.notes}</label><input class="f" id="setNotes" placeholder="${x.notesP}"><button class="cta" id="bSave" style="margin-top:16px">${x.save}</button>`);
+  openSheet(`${head('⚙️ ' + x.setT)}<label>${x.acc}</label><div class="accbox" id="accBox"></div><label>${x.langL}</label><select class="f" id="setLang"><option value="ar">العربية</option><option value="en">English</option></select><label>${x.level}</label><input class="f" id="setLevel" placeholder="${x.levelP}"><label>${x.goal}</label><input class="f" id="setGoal" placeholder="${x.goalP}"><label>${x.notes}</label><input class="f" id="setNotes" placeholder="${x.notesP}"><button class="cta" id="bSave" style="margin-top:16px">${x.save}</button>`);
+  const ab = $('#accBox');
+  if (SESS) { ab.innerHTML = '<small></small><b dir="ltr"></b><button class="btn2 out" id="bOut"></button>'; ab.querySelector('small').textContent = x.signedAs; ab.querySelector('b').textContent = SESS.email; $('#bOut').textContent = x.signOut; $('#bOut').onclick = signOut; }
+  else { ab.innerHTML = '<b></b><small></small><button class="cta" id="bIn" style="margin-top:10px;padding:11px"></button>'; ab.querySelector('b').textContent = x.guestAcc; ab.querySelector('small').textContent = x.guestNote; $('#bIn').textContent = x.signIn; $('#bIn').onclick = () => { closeSheet(); showAuth('in'); }; }
   $('#setLang').value = lang(); $('#setLevel').value = p.level || ''; $('#setGoal').value = p.goal || ''; $('#setNotes').value = p.notes || '';
   $('#bSave').onclick = async () => {
     const profile = { level: $('#setLevel').value, goal: $('#setGoal').value, notes: $('#setNotes').value }, lg = $('#setLang').value;
@@ -482,11 +535,56 @@ $('#file').onchange = async e => {
   }
 };
 
+// ---------- accounts ----------
+let authMode = 'in';
+function showAuth(mode) {
+  authMode = mode || 'in'; openDrawer(false); paintAuth(); $('#auErr').textContent = ''; $('#auth').classList.add('on'); setTimeout(() => $('#auE').focus(), 150);
+}
+function hideAuth() { $('#auth').classList.remove('on'); localStorage.setItem('ustaz_authseen', '1'); }
+function paintAuth() {
+  const x = t(), up = authMode === 'up';
+  $('#auH').textContent = up ? x.signUp : x.signIn; $('#auS').textContent = x.authSub;
+  $('#auEL').textContent = x.email; $('#auPL').textContent = x.pass; $('#auHint').textContent = up ? x.passHint : '';
+  $('#auGo').textContent = up ? x.signUp : x.signIn; $('#auQ').textContent = up ? x.haveAcc : x.noAcc; $('#auSw').textContent = up ? x.signIn : x.signUp; $('#auG').textContent = x.guest; $('#auL').textContent = lang() === 'ar' ? 'English' : 'العربية';
+  $('#auP').autocomplete = up ? 'new-password' : 'current-password';
+}
+$('#auSw').onclick = () => { authMode = authMode === 'up' ? 'in' : 'up'; $('#auErr').textContent = ''; paintAuth(); };
+$('#auG').onclick = hideAuth;
+$('#auL').onclick = () => { const n = lang() === 'ar' ? 'en' : 'ar'; S.user.lang = n; localStorage.setItem('ustaz_lang', n); document.documentElement.lang = n; document.documentElement.dir = n === 'ar' ? 'rtl' : 'ltr'; paintAuth(); render(); };
+$('#auF').onsubmit = async e => {
+  e.preventDefault(); const x = t(), btn = $('#auGo'), err = $('#auErr'); err.textContent = '';
+  const email = $('#auE').value.trim(), password = $('#auP').value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = x.eEmail; return; }
+  if (authMode === 'up' && password.length < 8) { err.textContent = x.eWeak; return; }
+  if (!password) { err.textContent = x.eInvalid; return; }
+  btn.disabled = true; btn.textContent = x.wait;
+  try {
+    const s = await rawPost('auth', { action: authMode === 'up' ? 'signup' : 'signin', email, password }, {}, 30000);
+    saveSess(s);
+    let moved = { chats: 0, books: 0 };
+    try { moved = await rawPost('auth', { action: 'claim', guest: OWNER }, { Authorization: 'Bearer ' + s.access_token }, 60000); } catch {}
+    localStorage.removeItem('ustaz_chat'); $('#auP').value = '';
+    hideAuth(); C = { id: null, title: '', book: null, mastery: {}, log: [] };
+    S = await api('state', {}); localStorage.setItem('ustaz_lang', S.user.lang); render();
+    if (moved.chats || moved.books) toast(x.moved);
+  } catch (ex) {
+    const k = ex.message; err.textContent = k === 'exists' ? x.eExists : k === 'weak' ? x.eWeak : k === 'email' ? x.eEmail : k === 'invalid' ? x.eInvalid : x.eFail;
+  } finally { btn.disabled = false; paintAuth(); }
+};
+async function signOut() {
+  saveSess(null); localStorage.removeItem('ustaz_chat'); closeSheet();
+  C = { id: null, title: '', book: null, mastery: {}, log: [] }; S = { books: [], chats: [], user: { lang: lang(), profile: {} } };
+  try { S = await api('state', {}); } catch {}
+  render(); toast(t().outOk);
+}
+$('#bAcc').onclick = () => { if (SESS) $('#bSet').click(); else showAuth('in'); };
+
 // ---------- boot ----------
 (async () => {
   render();
   try {
     S = await api('state', {}); localStorage.setItem('ustaz_lang', S.user.lang);
+    if (!SESS && !localStorage.getItem('ustaz_authseen')) showAuth('in');
     const last = localStorage.getItem('ustaz_chat');
     if (last && S.chats.find(c => c.id === last)) { try { C = (await api('chats', { action: 'get', id: last })).chat; } catch {} }
   } catch { toast(t().err); }
