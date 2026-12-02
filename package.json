@@ -1,0 +1,1 @@
+{ "name": "ustaz-web", "version": "1.0.0", "private": true, "description": "Ustaz: AI tutor web app. Upload a book, chat to study it.", "engines": { "node": ">=20" } }

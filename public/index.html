@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0f1115">
+<title>أستاذ | مدرسك الشخصي</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--card2:#20242d;--line:#2a2f3a;--text:#eceff4;--mute:#8b93a3;--acc:#e4572e;--acc2:#ff7a4d;--me:#2b3a55;--ok:#3ecf8e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:var(--card);border-bottom:1px solid var(--line)}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:20px;flex:none}
+.ttl{flex:1;min-width:0}
+.ttl b{display:block;font-size:16px}
+.ttl span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:40px;height:40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:18px;flex:none}
+.ib:active{transform:scale(.94)}
+#chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:88%;padding:10px 13px;border-radius:18px;line-height:1.7;font-size:15.5px;word-wrap:break-word;overflow-wrap:anywhere;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-end-start-radius:6px}
+.msg.me{align-self:flex-end;background:var(--me);border-end-end-radius:6px}
+[dir=rtl] .msg.bot{align-self:flex-end;border-end-start-radius:18px;border-end-end-radius:6px}
+[dir=rtl] .msg.me{align-self:flex-start;border-end-end-radius:18px;border-end-start-radius:6px}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}
+.msg code{background:#0008;padding:1px 5px;border-radius:5px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+.msg pre{background:#0009;padding:10px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left;font-size:13px;margin:6px 0}
+.msg ul{margin:4px 0 8px;padding-inline-start:20px}
+.msg b{color:#fff}
+.typing{display:flex;gap:5px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.hero{margin:auto;text-align:center;padding:20px;max-width:380px}
+.hero .big{font-size:56px}
+.hero h1{margin:8px 0 6px;font-size:24px}
+.hero p{color:var(--mute);line-height:1.7;margin:0 0 18px}
+.cta{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:14px 22px;border-radius:16px;font-weight:700;font-size:16px;width:100%}
+.cta:active{transform:scale(.98)}
+.hint{font-size:12.5px;color:var(--mute);margin-top:10px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 0;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--card2);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
+.chip:active{background:var(--acc)}
+.chip:disabled{opacity:.5}
+footer{padding:8px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.bar{display:flex;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px}
+textarea{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;resize:none;max-height:130px;padding:9px 8px;line-height:1.5}
+textarea::placeholder{color:var(--mute)}
+.send{width:42px;height:42px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:18px;flex:none}
+.send:disabled{opacity:.4}
+.att{width:42px;height:42px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:20px;flex:none}
+.sheet-bg{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:20}
+.sheet-bg.on{display:flex}
+.sheet{background:var(--card);width:100%;max-height:82dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px 16px;padding-bottom:max(18px,env(safe-area-inset-bottom));animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{margin:0 0 12px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--card2);margin-bottom:8px}
+.row.sel{outline:2px solid var(--acc)}
+.row .n{flex:1;min-width:0;text-align:start}
+.row .n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .n span{font-size:12px;color:var(--mute)}
+.mini{padding:6px 10px;border-radius:10px;background:#0006;font-size:13px}
+.prog{margin-bottom:12px}
+.prog .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;gap:10px}
+.prog .t span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:9px;background:var(--card2);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--ok))}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
+input.f,select.f{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px;font:inherit;font-size:16px}
+.empty{color:var(--mute);text-align:center;padding:20px}
+#up{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:30;padding:24px}
+#up.on{display:grid}
+.upc{background:var(--card);border-radius:22px;padding:22px;width:100%;max-width:360px;text-align:center}
+.upc .track{height:12px;margin:14px 0 8px}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#000d;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎓</div>
+  <div class="ttl"><b id="t1">أستاذ</b><span id="t2">مدرسك الشخصي لأي كتاب</span></div>
+  <button class="ib" id="bProg" title="مستواي">📊</button>
+  <button class="ib" id="bLib" title="كتبي">📚</button>
+  <button class="ib" id="bSet" title="إعدادات">⚙️</button>
+</header>
+<main id="chat"></main>
+<div id="chips"></div>
+<footer>
+  <div class="bar">
+    <button class="att" id="bAtt" title="ارفع كتاب">📎</button>
+    <textarea id="inp" rows="1" placeholder="اكتب رسالتك..." dir="auto"></textarea>
+    <button class="send" id="bSend" title="إرسال">➤</button>
+  </div>
+</footer>
+<input type="file" id="file" accept=".pdf,.txt,.md,application/pdf,text/plain" hidden>
+
+<div class="sheet-bg" id="sLib"><div class="sheet"><h2><span>📚 كتبي</span><button class="mini" data-close>إغلاق</button></h2><div id="libList"></div><button class="cta" id="bAdd" style="margin-top:6px">＋ ارفع كتاب جديد</button></div></div>
+<div class="sheet-bg" id="sProg"><div class="sheet"><h2><span>📊 مستوى فهمك</span><button class="mini" data-close>إغلاق</button></h2><div id="progList"></div></div></div>
+<div class="sheet-bg" id="sSet"><div class="sheet"><h2><span>⚙️ إعدادات</span><button class="mini" data-close>إغلاق</button></h2>
+  <label>لغة الرد</label><select class="f" id="setLang"><option value="ar">العربية</option><option value="en">English</option></select>
+  <label>مستواك (اختياري)</label><input class="f" id="setLevel" placeholder="مثلاً: مبتدئ / سنة تالتة هندسة">
+  <label>هدفك (اختياري)</label><input class="f" id="setGoal" placeholder="مثلاً: أنجح في الامتحان">
+  <label>ملاحظات عنك (اختياري)</label><input class="f" id="setNotes" placeholder="مثلاً: بفهم بالأمثلة أكتر">
+  <button class="cta" id="bSave" style="margin-top:16px">حفظ</button>
+  <button class="chip" id="bReset" style="margin-top:10px;width:100%">امسح المحادثة الحالية</button>
+</div></div>
+<div id="up"><div class="upc"><div style="font-size:42px">📖</div><b id="upT">بقرأ الكتاب...</b><div class="track"><i id="upBar" style="width:0%"></i></div><span id="upS" style="color:var(--mute);font-size:13px"></span></div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const OWNER = (() => { let o = localStorage.getItem('ustaz_owner'); if (!/^[a-f0-9]{24}$/.test(o || '')) { o = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('ustaz_owner', o); } return o; })();
+let S = { books: [], user: { lang: 'ar', book: null, mastery: {}, profile: {}, history: [] } };
+let busy = false;
+const L = {
+  ar: { type: 'اكتب رسالتك...', typeBook: 'اسألني أي حاجة عن الكتاب...', sub: 'مدرسك الشخصي لأي كتاب', welcomeT: 'أهلاً! أنا أستاذ', welcomeP: 'ارفع أي كتاب (PDF أو TXT) وأنا هذاكره معاك: أشرحلك، أختبرك، وأتأكد إنك فاهم. اتكلم معايا عادي زي ما بتكلم صاحبك.', up: 'ارفع كتاب', hint: 'الملف بيتقرا على موبايلك، فمفيش حد أقصى للحجم تقريباً.', err: 'حصلت مشكلة في الاتصال. جرب تاني.', nokey: 'مفتاح الذكاء الاصطناعي مش متظبط.',
+    chips: [['study', '📖 كمل المذاكرة'], ['quiz', '❓ اختبرني'], ['feynman', '🧠 اشرحها بكلامك'], ['summary', '📝 ملخص']], hint2: '💡 تلميح', studying: 'بذاكر', noBooks: 'مفيش كتب لسه.', pages: 'صفحة', noProg: 'لسه مفيش تقييم. اطلب مني أختبرك وهتظهر هنا.', reading: 'بقرأ الكتاب...', saving: 'بحفظ الكتاب...', scanned: 'الملف ده شكله صور مسكنة ومفيهوش نص. محتاج نسخة فيها نص يتحدد.', ready: t => `جاهز! ذاكرت «${t}» وجاهز نبدأ. تحب نبدأ بأول قسم ولا عندك سؤال معين؟`, saved: 'اتحفظ ✅', del: 'مسح الكتاب ده؟', needBook: 'ارفع كتاب الأول 📚', cleared: 'اتمسحت المحادثة', pg: 'صفحة' },
+  en: { type: 'Type a message...', typeBook: 'Ask me anything about the book...', sub: 'Your personal tutor for any book', welcomeT: "Hi! I'm Ustaz", welcomeP: 'Upload any book (PDF or TXT) and I will study it with you: explain, quiz, and check that you really understand. Just talk to me like a friend.', up: 'Upload a book', hint: 'The file is read on your phone, so there is practically no size limit.', err: 'Connection problem. Try again.', nokey: 'AI key is not configured.',
+    chips: [['study', '📖 Continue studying'], ['quiz', '❓ Quiz me'], ['feynman', '🧠 Teach it back'], ['summary', '📝 Summary']], hint2: '💡 Hint', studying: 'Studying', noBooks: 'No books yet.', pages: 'pages', noProg: 'No scores yet. Ask me to quiz you and they will show here.', reading: 'Reading the book...', saving: 'Saving the book...', scanned: 'This PDF looks scanned (no text layer). I need a version with selectable text.', ready: t => `Ready! I read "${t}". Want to start with the first section, or do you have a specific question?`, saved: 'Saved ✅', del: 'Delete this book?', needBook: 'Upload a book first 📚', cleared: 'Conversation cleared', pg: 'page' }
+};
+const t = () => L[S.user.lang] || L.ar;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function md(s) {
+  s = esc(s);
+  const pre = []; s = s.replace(/```([\s\S]*?)```/g, (_, c) => { pre.push(c.replace(/^\w*\n/, '')); return '\u0001' + (pre.length - 1) + '\u0001'; });
+  s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,:!?،]|$)/gm, '$1<b>$2</b>').replace(/^#{1,6}\s*(.+)$/gm, '<b>$1</b>');
+  const out = []; let list = null;
+  for (const line of s.split('\n')) {
+    const m = line.match(/^\s*(?:[*\-•]|\d+[.)])\s+(.*)$/);
+    if (m) { if (!list) { list = []; out.push(list); } list.push(m[1]); }
+    else { list = null; if (line.trim()) out.push(line); }
+  }
+  s = out.map(x => Array.isArray(x) ? '<ul>' + x.map(i => `<li>${i}</li>`).join('') + '</ul>' : `<p dir="auto">${x}</p>`).join('');
+  return s.replace(/\u0001(\d+)\u0001/g, (_, i) => `<pre>${pre[i]}</pre>`);
+}
+const chat = $('#chat');
+function add(role, text) { const d = document.createElement('div'); d.className = 'msg ' + (role === 'user' ? 'me' : 'bot'); d.innerHTML = role === 'user' ? `<p dir="auto">${esc(text)}</p>` : md(text); chat.appendChild(d); scroll(); return d; }
+const scroll = () => requestAnimationFrame(() => chat.scrollTop = chat.scrollHeight);
+function toast(m) { const e = document.createElement('div'); e.className = 'toast'; e.textContent = m; document.body.appendChild(e); setTimeout(() => e.remove(), 2800); }
+async function api(path, body, ms = 65000) {
+  const c = new AbortController(); const tm = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ owner: OWNER, ...body }), signal: c.signal }); const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || 'http ' + r.status), { j }); return j; }
+  finally { clearTimeout(tm); }
+}
+function curBook() { return S.books.find(b => b.id === S.user.book); }
+function render() {
+  const b = curBook(), x = t();
+  document.documentElement.lang = S.user.lang; document.documentElement.dir = S.user.lang === 'ar' ? 'rtl' : 'ltr';
+  $('#t2').textContent = b ? `${x.studying}: ${b.title}` : x.sub;
+  $('#inp').placeholder = b ? x.typeBook : x.type;
+  chat.innerHTML = '';
+  if (!b) {
+    chat.innerHTML = `<div class="hero"><div class="big">📚</div><h1>${x.welcomeT}</h1><p>${x.welcomeP}</p><button class="cta" id="heroUp">${x.up}</button><div class="hint">${x.hint}</div></div>`;
+    $('#heroUp').onclick = () => $('#file').click();
+  } else {
+    const h = S.user.history || [];
+    if (!h.length) add('bot', S.user.lang === 'ar' ? `أهلاً! أنا جاهز أذاكر معاك «${b.title}». قولي تحب نبدأ منين، أو اسألني أي حاجة، أو دوس "كمل المذاكرة".` : `Hi! I'm ready to study "${b.title}" with you. Tell me where to start, ask anything, or tap "Continue studying".`);
+    h.forEach(m => add(m.role === 'user' ? 'user' : 'bot', m.content));
+  }
+  chips();
+}
+function chips(quiz) {
+  const c = $('#chips'); c.innerHTML = '';
+  if (!curBook()) return;
+  const list = quiz ? [['hint', t().hint2], ['quiz', t().chips[1][1]], ['study', t().chips[0][1]]] : t().chips;
+  for (const [a, label] of list) { const b = document.createElement('button'); b.className = 'chip'; b.textContent = label; b.disabled = busy; b.onclick = () => send('', a); c.appendChild(b); }
+}
+async function send(text, action) {
+  if (busy) return;
+  if (!curBook()) { toast(t().needBook); return; }
+  busy = true; $('#bSend').disabled = true; chips();
+  if (text) add('user', text);
+  const ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<i></i><i></i><i></i>'; chat.appendChild(ty); scroll();
+  try {
+    const j = await api('chat', { text, action });
+    ty.remove();
+    if (j.error) { add('bot', j.error === 'nobook' ? t().needBook : t().err); }
+    else { add('bot', j.reply); S.user.mastery = j.mastery; S.user.history = (S.user.history || []).concat(text ? [{ role: 'user', content: text }] : [], [{ role: 'assistant', content: j.reply }]); S.quiz = /quiz/.test(action || '') || (action === 'hint'); }
+  } catch (e) { ty.remove(); add('bot', e.j && e.j.error === 'nokey' ? t().nokey : t().err); }
+  busy = false; $('#bSend').disabled = false; chips(S.quiz); $('#inp').focus && 0;
+}
+const inp = $('#inp');
+inp.addEventListener('input', () => { inp.style.height = 'auto'; inp.style.height = Math.min(130, inp.scrollHeight) + 'px'; });
+inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !/Mobi|Android|iPhone/i.test(navigator.userAgent)) { e.preventDefault(); go(); } });
+function go() { const v = inp.value.trim(); if (!v) return; inp.value = ''; inp.style.height = 'auto'; send(v); }
+$('#bSend').onclick = go;
+// sheets
+const open = id => $(id).classList.add('on');
+document.querySelectorAll('.sheet-bg').forEach(s => s.addEventListener('click', e => { if (e.target === s || e.target.hasAttribute('data-close')) s.classList.remove('on'); }));
+$('#bLib').onclick = () => { libView(); open('#sLib'); };
+$('#bAdd').onclick = () => $('#file').click();
+$('#bAtt').onclick = () => $('#file').click();
+function libView() {
+  const x = t(), el = $('#libList');
+  if (!S.books.length) { el.innerHTML = `<div class="empty">${x.noBooks}</div>`; return; }
+  el.innerHTML = '';
+  for (const b of S.books) {
+    const r = document.createElement('div'); r.className = 'row' + (b.id === S.user.book ? ' sel' : '');
+    r.innerHTML = `<div class="n"><b dir="auto"></b><span>${b.pages} ${x.pg}</span></div><button class="mini" data-d>🗑</button>`;
+    r.querySelector('b').textContent = b.title;
+    r.querySelector('.n').onclick = async () => { await api('books', { action: 'use', id: b.id }); S.user.book = b.id; S.user.history = []; $('#sLib').classList.remove('on'); render(); };
+    r.querySelector('[data-d]').onclick = async e => { e.stopPropagation(); if (!confirm(x.del)) return; await api('books', { action: 'delete', id: b.id }); S.books = S.books.filter(z => z.id !== b.id); if (S.user.book === b.id) { S.user.book = null; S.user.history = []; } libView(); render(); };
+    el.appendChild(r);
+  }
+}
+$('#bProg').onclick = () => {
+  const e = Object.entries(S.user.mastery || {}).sort((a, b) => a[1].score - b[1].score), el = $('#progList');
+  el.innerHTML = e.length ? '' : `<div class="empty">${t().noProg}</div>`;
+  for (const [k, v] of e) { const d = document.createElement('div'); d.className = 'prog'; d.innerHTML = `<div class="t"><span dir="auto"></span><b>${v.score}%</b></div><div class="track"><i style="width:${v.score}%"></i></div>`; d.querySelector('span').textContent = k; el.appendChild(d); }
+  open('#sProg');
+};
+$('#bSet').onclick = () => { const p = S.user.profile || {}; $('#setLang').value = S.user.lang; $('#setLevel').value = p.level || ''; $('#setGoal').value = p.goal || ''; $('#setNotes').value = p.notes || ''; open('#sSet'); };
+$('#bSave').onclick = async () => {
+  const profile = { level: $('#setLevel').value, goal: $('#setGoal').value, notes: $('#setNotes').value }, lang = $('#setLang').value;
+  await api('books', { action: 'settings', lang, profile }); S.user.lang = lang; S.user.profile = profile; $('#sSet').classList.remove('on'); render(); toast(t().saved);
+};
+$('#bReset').onclick = async () => { await api('books', { action: 'settings', reset: true }); S.user.history = []; $('#sSet').classList.remove('on'); render(); toast(t().cleared); };
+
+// ---------- book upload: parsed in the browser, so size is not limited by the server ----------
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadPdfjs() {
+  return new Promise((res, rej) => {
+    if (window.pdfjsLib) return res();
+    const s = document.createElement('script'); s.src = PDFJS + 'pdf.min.js';
+    s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; res(); };
+    s.onerror = () => rej(new Error('pdfjs')); document.head.appendChild(s);
+  });
+}
+function chunkPages(pages) {
+  const chunks = [];
+  pages.forEach((txt, i) => {
+    const clean = txt.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (clean.length < 20) return;
+    let cur = '';
+    for (const p of clean.split(/\n\s*\n|\n(?=[^\n]{0,80}\n)/)) {
+      if ((cur + p).length > 1100 && cur) { chunks.push({ page: i + 1, text: cur.trim() }); cur = ''; }
+      cur += p + '\n\n';
+    }
+    if (cur.trim()) chunks.push({ page: i + 1, text: cur.trim() });
+  });
+  return chunks;
+}
+const prog = (p, s) => { $('#upBar').style.width = Math.round(p * 100) + '%'; $('#upS').textContent = s || ''; };
+$('#file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  $('#sLib').classList.remove('on'); $('#upT').textContent = t().reading; prog(0, f.name); $('#up').classList.add('on');
+  try {
+    let pages = [];
+    if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') {
+      await loadPdfjs();
+      const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const pg = await pdf.getPage(i), tc = await pg.getTextContent();
+        let line = '', out = '', lastY = null;
+        for (const it of tc.items) {
+          const y = it.transform[5];
+          if (lastY !== null && Math.abs(y - lastY) > 3) { out += line.trim() + '\n'; line = ''; }
+          line += it.str + (it.hasEOL ? '\n' : ' '); lastY = y;
+        }
+        out += line; pages.push(out); pg.cleanup();
+        if (i % 5 === 0 || i === pdf.numPages) { prog(0.5 * i / pdf.numPages, `${i}/${pdf.numPages}`); await new Promise(r => setTimeout(r)); }
+      }
+    } else { const txt = await f.text(); for (let i = 0; i < txt.length; i += 3000) pages.push(txt.slice(i, i + 3000)); }
+    const chunks = chunkPages(pages);
+    if (chunks.reduce((a, c) => a + c.text.length, 0) < 200) throw Object.assign(new Error('scanned'), { scanned: true });
+    $('#upT').textContent = t().saving;
+    const { id } = await api('books', { action: 'start', title: f.name.replace(/\.[^.]+$/, '') });
+    for (let i = 0; i < chunks.length; i += 250) {
+      await api('books', { action: 'add', id, start: i, chunks: chunks.slice(i, i + 250) });
+      prog(0.5 + 0.5 * Math.min(1, (i + 250) / chunks.length), `${Math.min(i + 250, chunks.length)}/${chunks.length}`);
+    }
+    await api('books', { action: 'finish', id, pages: pages.length, count: chunks.length });
+    const st = await api('state', {}); S = st; S.user.history = [];
+    $('#up').classList.remove('on'); render(); chat.innerHTML = ''; add('bot', t().ready(curBook().title));
+  } catch (err) {
+    $('#up').classList.remove('on'); console.error(err);
+    add('bot', err.scanned ? t().scanned : t().err);
+  }
+};
+(async () => { try { S = await api('state', {}); } catch { toast(t().err); } render(); })();
+</script>
+</body>
+</html>
