@@ -3,7 +3,7 @@ const { sb, getUser, saveUser, dropCache, wrap } = require('../lib/core.js');
 const clean = s => String(s || '').replace(/\u0000/g, '');
 module.exports = wrap(async (b, res) => {
   const own = b.owner;
-  const mine = id => typeof id === 'string' && id.startsWith(own) && /^[a-f0-9]+$/.test(id);
+  const mine = id => typeof id === 'string' && id.startsWith(own) && /^u?[a-f0-9]+$/.test(id);
   if (b.action === 'start') {
     const id = own + crypto.randomBytes(5).toString('hex');
     await sb('POST', '/ustaz_books', [{ id, title: clean(b.title).slice(0, 120) || 'Book', pages: 0, chunk_count: 0 }], { Prefer: 'return=minimal' });

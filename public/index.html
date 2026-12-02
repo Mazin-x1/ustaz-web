@@ -393,7 +393,7 @@ function newDraft() { C = { id: null, title: '', book: null, mastery: {}, log: [
 async function openChat(id) {
   openDrawer(false);
   if (C.id === id) return;
-  try { const { chat: c } = await api('chats', { action: 'get', id }); C = c; localStorage.setItem('ustaz_chat', id); quizMode = false; render(); } catch { toast(t().err); }
+  try { const { chat: c } = await api('chats', { action: 'get', id }); C = c; localStorage.setItem('ustaz_chat', id); quizMode = false; render(); resumePending(); } catch { toast(t().err); }
 }
 function touchList(c) { const i = S.chats.findIndex(z => z.id === c.id); const row = { id: c.id, title: c.title, book: c.book, updated: new Date().toISOString() }; if (i >= 0) S.chats.splice(i, 1); S.chats.unshift(row); }
 async function useBook(bookId) {
@@ -404,27 +404,53 @@ async function useBook(bookId) {
     localStorage.setItem('ustaz_chat', C.id); quizMode = false; render();
   } catch { toast(t().err); }
 }
+const rid = () => [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
+function typingEl() { const ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<div class="av">🎓</div><div class="bd"><i></i><i></i><i></i></div>'; chat.appendChild(ty); scroll(); return ty; }
+// The reply is produced and saved on the server. If this tab lost the connection, poll the saved chat until the answer shows up.
+async function waitSaved(id, ty) {
+  const end = Date.now() + 150000;
+  while (Date.now() < end) {
+    await new Promise(r => setTimeout(r, 3000));
+    if (C.id !== id) { return false; }
+    try {
+      const { chat: c } = await api('chats', { action: 'get', id }, 60000);
+      if (!c.pending) { if (ty) ty.remove(); C = c; quizMode = quizMode; touchList(C); render(); renderHead(); return true; }
+    } catch (e) { if (e.status === 401 || e.status === 404) break; }
+  }
+  if (ty && ty.isConnected) ty.remove(); add('bot', t().err); return false;
+}
+async function resumePending() {
+  if (!C.id || !C.pending || busy) return;
+  busy = true; $('#bSend').disabled = true;
+  const ty = typingEl(); const id = C.id;
+  await waitSaved(id, ty);
+  busy = false; $('#bSend').disabled = false; chips();
+}
 async function send(text, action, label) {
   if (busy) return;
   if (!bookOf(C.book)) { toast(t().needBook); return; }
   busy = true; $('#bSend').disabled = true;
   if (!C.log.length) chat.innerHTML = '';
   C.log = C.log || [];
-  const shown = text || label || action;
+  const shown = text || label || action, id = C.id, reqId = rid();
   add('user', shown); chips();
-  const ty = document.createElement('div'); ty.className = 'msg bot typing'; ty.innerHTML = '<div class="av">🎓</div><div class="bd"><i></i><i></i><i></i></div>'; chat.appendChild(ty); scroll();
+  const ty = typingEl();
+  const apply = j => {
+    ty.remove(); add('bot', j.reply, true); C.log.push({ role: 'user', content: shown }, { role: 'assistant', content: j.reply }); C.mastery = j.mastery; C.title = j.title;
+    quizMode = action === 'quiz' || action === 'hint' ? true : (action ? false : quizMode);
+    touchList(C); renderSide(); renderHead();
+  };
   try {
-    const j = await api('chat', { chatId: C.id, text, action, label });
-    ty.remove();
-    if (j.error) { add('bot', j.error === 'nobook' ? t().needBook : t().err); }
-    else {
-      add('bot', j.reply, true); C.log.push({ role: 'user', content: shown }, { role: 'assistant', content: j.reply }); C.mastery = j.mastery; C.title = j.title;
-      quizMode = action === 'quiz' || action === 'hint' ? true : (action ? false : quizMode);
-      touchList(C); renderSide(); renderHead();
-    }
+    let j;
+    try { j = await api('chat', { chatId: id, text, action, label, reqId }); }
+    catch (e) { if (e.status && e.status < 500 && e.status !== 408) throw e; j = { pending: true }; }   // network drop or timeout: the server keeps going
+    if (j.pending) { await waitSaved(id, ty); }
+    else if (j.error) { ty.remove(); add('bot', j.error === 'nobook' ? t().needBook : j.error === 'busy' ? t().wait : t().err); }
+    else apply(j);
   } catch (e) { ty.remove(); add('bot', e.j && e.j.error === 'nokey' ? t().nokey : t().err); }
   busy = false; $('#bSend').disabled = false; chips();
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (C.pending) resumePending(); } });
 const inp = $('#inp');
 inp.addEventListener('input', () => { $('#bSend').classList.toggle('ready', !!inp.value.trim()); inp.style.height = 'auto'; inp.style.height = Math.min(140, inp.scrollHeight) + 'px'; });
 inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { e.preventDefault(); go(); } });
@@ -588,7 +614,7 @@ $('#bAcc').onclick = () => { if (SESS) $('#bSet').click(); else showAuth('in'); 
     const last = localStorage.getItem('ustaz_chat');
     if (last && S.chats.find(c => c.id === last)) { try { C = (await api('chats', { action: 'get', id: last })).chat; } catch {} }
   } catch { toast(t().err); }
-  render();
+  render(); resumePending();
 })();
 </script>
 </body>
